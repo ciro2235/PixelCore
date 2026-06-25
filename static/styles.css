@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+    color: #1D2129;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.header h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+}
+
+.color-primario {
+    color: #165DFF;
+}
+
+.header p {
+    font-size: 1.1rem;
+    color: #4E5969;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.iconos-contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+}
+
+.icono-boton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+}
+
+.icono-caja {
+    width: 130px;
+    height: 130px;
+    border-radius: 24px;
+    background-color: #F2F3F5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    color: #165DFF;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.icono-caja:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.icono-resultado {
+    color: #36CFC9;
+}
+
+.icono-boton span {
+    font-weight: 500;
+    color: #1D2129;
+    transition: color 0.3s;
+}
+
+.icono-boton:hover span {
+    color: #165DFF;
+}
+
+.oculto {
+    display: none !important;
+}
+
+.panel {
+    background-color: #F2F3F570;
+    backdrop-filter: blur(10px);
+    border-radius: 32px;
+    padding: 40px;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+
+.panel h3 {
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.controles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.ancho-completo {
+    grid-column: 1 / -1;
+}
+
+.control {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #4E5969;
+}
+
+.control input[type="range"] {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: #E5E6EB;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #165DFF;
+    cursor: pointer;
+}
+
+.control select {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid #E5E6EB;
+    background: white;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.control select:focus {
+    border-color: #165DFF;
+    box-shadow: 0 0 0 3px rgba(22, 93, 255, 0.1);
+}
+
+.texto-ayuda {
+    font-size: 0.8rem;
+    color: #86909C;
+    margin-top: 4px;
+}
+
+.boton-primario {
+    display: block;
+    margin: 30px auto 0;
+    padding: 14px 32px;
+    background-color: #165DFF;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(22, 93, 255, 0.2);
+}
+
+.boton-primario:hover {
+    background-color: #0F48C9;
+    transform: translateY(-2px);
+}
+
+.vista-previa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.bloque-imagen h4 {
+    text-align: center;
+    font-weight: 500;
+    color: #4E5969;
+    margin-bottom: 15px;
+}
+
+.caja-imagen {
+    background-color: #F2F3F5;
+    border-radius: 24px;
+    padding: 20px;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.caja-imagen img,
+.caja-imagen canvas {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.boton-secundario {
+    padding: 14px 24px;
+    background-color: #36CFC9;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.boton-secundario:hover {
+    background-color: #2BB8B3;
+}
+
+@media (max-width: 768px) {
+    .controles-grid,
+    .vista-previa-grid {
+        grid-template-columns: 1fr;
+    }
+}

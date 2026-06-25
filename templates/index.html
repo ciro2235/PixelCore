@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertidor a Pixel Art | Estilo Gamma</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><samp class="color-primario">PixelCore</samp></h1>
+            <h1>Imagen a <span class="color-primario">Pixel Art</span></h1>
+            <p>Transforma tus fotos en arte pixelado con estilos únicos. Ajusta colores, formas y descarga tu creación.</p>
+        </header>
+
+        <div class="iconos-contenedor">
+            <label for="inputImagen" class="icono-boton">
+                <div class="icono-caja">
+                    <i class="fa fa-upload"></i>
+                </div>
+                <span>Subir Imagen</span>
+            </label>
+            <input type="file" id="inputImagen" accept="image/*" class="oculto">
+
+            <div class="icono-boton">
+                <div class="icono-caja icono-resultado">
+                    <i class="fa fa-picture-o"></i>
+                </div>
+                <span>Resultado Pixel Art</span>
+            </div>
+        </div>
+
+        <div id="panelControles" class="panel oculto">
+            <h3>Ajustes de Diseño</h3>
+            <div class="controles-grid">
+                <div class="control">
+                    <label>Paleta de Colores: <span id="valorColores">16</span></label>
+                    <input type="range" id="rangoColores" min="2" max="64" value="16">
+                    <p class="texto-ayuda">Menos colores = estilo más retro</p>
+                </div>
+                <div class="control">
+                    <label>Forma de Píxel</label>
+                    <select id="formaPixel">
+                        <option value="cuadrado">■ Cuadrados</option>
+                        <option value="redondo">● Redondos</option>
+                        <option value="rombo">◆ Rombos</option>
+                        <option value="triangulo">▲ Triángulos</option>
+                    </select>
+                </div>
+                <div class="control ancho-completo">
+                    <label>Tamaño de Píxel: <span id="valorTamano">8</span></label>
+                    <input type="range" id="rangoTamano" min="2" max="32" value="8">
+                </div>
+            </div>
+            <button id="btnConvertir" class="boton-primario">Aplicar Cambios</button>
+        </div>
+
+        <div id="seccionResultado" class="oculto">
+            <div class="vista-previa-grid">
+                <div class="bloque-imagen">
+                    <h4>Imagen Original</h4>
+                    <div class="caja-imagen">
+                        <img id="imgOriginal" src="" alt="Imagen original">
+                    </div>
+                </div>
+                <div class="bloque-imagen">
+                    <h4>Resultado Pixel Art</h4>
+                    <div class="caja-imagen">
+                        <canvas id="canvasResultado"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="acciones">
+                <button id="btnDescargar" class="boton-secundario">
+                    <i class="fa fa-download"></i> Descargar PNG
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
